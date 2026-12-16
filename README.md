@@ -4,12 +4,14 @@
 **PDF:** [arXiv:2612.05020](https://arxiv.org/pdf/2612.05020)
 
 ## Overview
+![Qualitative illustration of reliable confidence](assets/Fig1.png)
+Confidence scores are fundamental to object detection, governing how predictions are ranked, filtered, and used by downstream applications. However, conventional detector training primarily focuses on classification and localization, without explicitly ensuring that confidence scores reflect the actual probability of prediction correctness. This can lead to unreliable confidence estimates and insufficient discrimination between true positives (TPs) and false positives (FPs), limiting both detection performance and downstream decision-making.
 
-Object detectors rely on confidence scores to rank and filter predictions, but these scores do not always reflect the actual correctness of detections. Unreliable confidence makes it difficult to retain true positives (TPs) while suppressing false positives (FPs).
+**Reliable Confidence Post-Training (RCPT)** is a general post-training framework for improving confidence reliability and detection performance in existing object detection systems. It can be applied to diverse detector architectures, detection tasks, and sensing modalities, making reliable confidence learning a transferable component of modern detection pipelines. 
 
-**Reliable Confidence Post-Training (RCPT)** is a general post-training framework for improving the reliability and discriminative ability of a detector's native confidence scores. Given a shared candidate set from a pretrained detector, RCPT constructs a standard greedy path and multiple randomly sampled detection paths. Each path is independently matched against ground-truth objects to obtain path-specific TP/FP labels. These complementary correctness observations are used to optimize native confidence scores with proper scoring rules.
+We validate RCPT across a broad range of detection scenarios, including conventional 2D object detection, open-vocabulary detection, infrared small target detection, multispectral detection, and radar-camera 3D object detection. Extensive experiments demonstrate its broad applicability and consistent improvements in confidence quality, while preserving or enhancing detection performance.
 
-RCPT updates only confidence-related parameters while keeping the detector's localization components frozen. The original inference procedure is retained, introducing **no additional inference-time overhead**.
+Notably, RCPT requires **no architectural modifications** and updates only confidence-related parameters during post-training. It preserves the original detection and inference procedures, introducing **zero additional inference-time overhead**.
 
 ## Method Overview
 
@@ -17,20 +19,17 @@ RCPT combines inference-aligned supervision from the greedy path with complement
 
 ![Overview of the RCPT framework](assets/Fig2.png)
 
-## Supported Detector Architectures
+## Available Implementations
 
-The framework is evaluated across four representative detector architectures:
+To facilitate reproducibility and provide practical reference implementations, we release the core RCPT implementations for four representative object detector architectures:
 
 - **YOLOv5** — anchor-based one-stage detector
 - **YOLO26** — anchor-free one-stage detector
 - **Faster R-CNN** — anchor-based two-stage detector
 - **Deformable DETR** — end-to-end query-based detector
 
-## Qualitative Example
+These implementations illustrate how RCPT is incorporated into different detection architectures while preserving the core optimization framework.
 
-The following example illustrates underconfident and overconfident predictions from a base detector, compared with the more reliable predictions after RCPT. All three settings use the same confidence threshold of 0.25.
-
-![Qualitative illustration of reliable confidence](assets/Fig1.png)
 
 ## Citation
 
