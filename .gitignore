@@ -1,0 +1,31 @@
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Environments
+.venv/
+venv/
+env/
+
+# System
+.DS_Store
+
+# Experiments
+runs/
+outputs/
+wandb/
+*.log
+
+# Model checkpoints and exported weights
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.engine
+
+# Datasets and archives
+*.zip
+*.tar
+*.tar.gz
