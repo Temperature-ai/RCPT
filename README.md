@@ -30,6 +30,9 @@ To facilitate reproducibility and provide practical reference implementations, w
 
 These implementations illustrate how RCPT is incorporated into different detection architectures while preserving the core optimization framework.
 
+We are continuously refining the architecture-specific implementations of RCPT to further improve the performance and engineering efficiency. The figure below presents the current performance across different detector architectures and tasks. We will continue updating the implementations as further optimizations are made.
+
+![Current_Performance](assets/current_performance.png)
 
 ## Citation
 
