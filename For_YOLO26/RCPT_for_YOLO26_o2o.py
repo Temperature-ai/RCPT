@@ -1,18 +1,4 @@
-#!/usr/bin/env python3
-"""RCPT for the original YOLO26 one-to-one detection head.
 
-The training support and greedy reference are fixed by the initial detector.
-By default the training paths apply class-wise NMS (IoU 0.6) before the path
-cap, as in the O2M RCPT implementation. The random PL+STOP behavior scores
-are refreshed at the beginning of each epoch, on the same fixed support.
-Every path receives independent TP/FP labels; repeated random observations
-share unit exposure. Only final one2one_cv3 classifier convolutions learn.
-Both evaluation cohorts and detection mAP always use the native NMS-free O2O
-head, regardless of training-path mode. No network or inference changes.
-The default best.pt uses native metrics; best_fixed.pt retains the previous
-fixed-cohort selection protocol, and every epoch is saved.
-Run with the same Ultralytics checkout and dataset as your YOLO26 training.
-"""
 import argparse
 import csv
 import hashlib
