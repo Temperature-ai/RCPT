@@ -1,10 +1,12 @@
-python RCPT_for_YOLO26.py \
-    --repo path_to_your_repo \
-    --weights path_to_your_pretrained_weights \
-    --data path_to_your_data.yaml \
-    --device 0 \
-    --batch-size 16 \
+python RCPT_for_YOLO26_o2o.py \
+    --weights path_to_your_pretrained_weights.pt \
+    --data path_to_your__data.yaml \
     --imgsz 640 \
+    --batch-size 16 \
+    --workers 8 \
+    --device 0 \
     --epochs 12 \
+    --project runs/train \
     --name your_project_name \
-    --exist-ok
+    --train-path native \
+    --behavior-refresh 1
